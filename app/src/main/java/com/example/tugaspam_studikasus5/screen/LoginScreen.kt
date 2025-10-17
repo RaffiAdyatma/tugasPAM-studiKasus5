@@ -8,6 +8,10 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -16,6 +20,8 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun Login(onLogin: () -> Unit, onDaftar:()-> Unit)
 {
+    var _email by remember { mutableStateOf("") }
+
     Column (
         modifier = Modifier
             .fillMaxSize()
@@ -23,8 +29,8 @@ fun Login(onLogin: () -> Unit, onDaftar:()-> Unit)
     ) {
         Text(text = "LOGIN")
         OutlinedTextField(
-            value = "email",
-            onValueChange = {},
+            value = _email,
+            onValueChange = { _email = it},
             label = { Text("email") },
             modifier = Modifier
                 .fillMaxWidth()
