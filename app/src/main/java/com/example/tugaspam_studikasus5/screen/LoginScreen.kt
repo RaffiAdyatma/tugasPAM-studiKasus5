@@ -16,11 +16,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.tugaspam_studikasus5.data.UserData
+import com.example.tugaspam_studikasus5.viewModel_
 
 @Composable
-fun Login(onLogin: () -> Unit, onDaftar:()-> Unit)
+fun Login(viewModel_: viewModel_, onLogin: () -> Unit, onDaftar: () -> Unit)
 {
-    var _email by remember { mutableStateOf("") }
+    var _nama by remember { mutableStateOf("") }
+    var _pass by remember { mutableStateOf("") }
+
+//    var _email by remember { mutableStateOf("") }
+//    var _nim by remember { mutableStateOf("") }
 
     Column (
         modifier = Modifier
@@ -28,35 +34,39 @@ fun Login(onLogin: () -> Unit, onDaftar:()-> Unit)
             .padding(30.dp)
     ) {
         Text(text = "LOGIN")
+
+
         OutlinedTextField(
-            value = _email,
-            onValueChange = { _email = it},
-            label = { Text("email") },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 10.dp)
-        )
-        OutlinedTextField(
-            value = "passwd",
-            onValueChange = { },
-            label = { Text("password") },
+            value = _nama,
+            onValueChange = { _nama=it },
+            label = { Text("nama") },
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 10.dp)
         )
 
+//        OutlinedTextField(
+//            value = _nim,
+//            onValueChange = {_nim = it},
+//            label = { Text("NIM") },
+//            modifier = Modifier
+//                .fillMaxWidth()
+//                .padding(vertical = 10.dp)
+//        )
+//
+//        OutlinedTextField(
+//            value = _email,
+//            onValueChange = { _email = it},
+//            label = { Text("email") },
+//            modifier = Modifier
+//                .fillMaxWidth()
+//                .padding(vertical = 10.dp)
+//        )
+
         OutlinedTextField(
-            value = "NIM",
-            onValueChange = {},
-            label = { Text("NIM") },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 10.dp)
-        )
-        OutlinedTextField(
-            value = "nama",
-            onValueChange = { },
-            label = { Text("nama lengkap") },
+            value = _pass,
+            onValueChange = { _pass = it },
+            label = { Text("password") },
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 10.dp)
@@ -66,7 +76,19 @@ fun Login(onLogin: () -> Unit, onDaftar:()-> Unit)
             modifier = Modifier
                 .align(Alignment.CenterHorizontally)
                 .padding(vertical = 10.dp),
-            onClick = onLogin)
+            onClick = {
+                val input: UserData = UserData(
+                    nama = _nama,
+//                    nim = _nim,
+//                    email = _email,
+                    password = _pass
+                )
+
+                if (viewModel_.login(input)){
+                    onLogin()
+                }
+            }
+        )
         {
             Text("LOGIN")
         }
@@ -79,8 +101,8 @@ fun Login(onLogin: () -> Unit, onDaftar:()-> Unit)
     }
 }
 
-@Preview(showBackground = true)
-@Composable
-fun loginPreview() {
-    Login({},{})
-}
+//@Preview(showBackground = true)
+//@Composable
+//fun loginPreview() {
+//    Login(viewModel_ = null, onLogin = {}, onDaftar = {})
+//}

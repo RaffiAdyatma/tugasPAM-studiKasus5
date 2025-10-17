@@ -4,13 +4,12 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -26,16 +25,22 @@ class MainActivity : ComponentActivity() {
         setContent {
             MyCV2Theme {
                 val navController = rememberNavController()
+                val vm: viewModel_ = viewModel()
+
                 NavHost(navController = navController, startDestination= Navigation.LOGIN){
                     composable(Navigation.LOGIN) {
-                        Login(onDaftar = {navController.navigate(Navigation.DAFTAR)},
+                        Login(vm,
+                            onDaftar = {navController.navigate(Navigation.DAFTAR)},
                             onLogin = {navController.navigate(Navigation.DETAIL)})
                     }
                     composable(Navigation.DAFTAR) {
-                        daftar(onSimpan = {navController.navigate(Navigation.DETAIL)})
+                        daftar(onSimpan = {
+                            vm.daftar(it)
+                            navController.navigate(Navigation.DETAIL)
+                        })
                     }
                     composable(Navigation.DETAIL) {
-                        detail(onDaftar = {navController.navigate(Navigation.DAFTAR)})
+                        detail(vm.user.collectAsState().value, onDaftar = {navController.navigate(Navigation.DAFTAR)})
                     }
                 }
             }

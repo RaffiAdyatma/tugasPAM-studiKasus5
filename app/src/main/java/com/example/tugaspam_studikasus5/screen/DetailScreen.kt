@@ -13,9 +13,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.tugaspam_studikasus5.data.UserData
 
 @Composable
-fun detail(onDaftar: ()->Unit)
+fun detail(user: UserData, onDaftar: ()->Unit)
 {
     Column (
         modifier = Modifier
@@ -30,19 +31,18 @@ fun detail(onDaftar: ()->Unit)
             textAlign = TextAlign.Center
         )
         Text(
-            text = "nim",fontSize = 14.sp,
+            text = "nama\t:" + user.nama,
+            fontSize = 14.sp,
             modifier = Modifier.padding(vertical = 10.dp)
         )
         Text(
-            text = "nama", fontSize = 14.sp,
+            text = "nim\t\t:" + user.nim,
+            fontSize = 14.sp,
             modifier = Modifier.padding(vertical = 10.dp)
         )
         Text(
-            text = "email",fontSize = 14.sp,
-            modifier = Modifier.padding(vertical = 10.dp)
-        )
-        Text(
-            text = "alamat",fontSize = 14.sp,
+            text = "email\t:" + user.email,
+            fontSize = 14.sp,
             modifier = Modifier.padding(vertical = 10.dp)
         )
 
@@ -58,5 +58,5 @@ fun detail(onDaftar: ()->Unit)
 @Preview(showBackground = true)
 @Composable
 fun detailPreview() {
-    detail(onDaftar = {})
+    detail(UserData(), onDaftar = {})
 }
