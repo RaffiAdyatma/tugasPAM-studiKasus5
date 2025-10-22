@@ -25,22 +25,23 @@ class MainActivity : ComponentActivity() {
         setContent {
             MyCV2Theme {
                 val navController = rememberNavController()
-                val vm: viewModel_ = viewModel()
+                val viewModel_: viewModel_ = viewModel()
 
                 NavHost(navController = navController, startDestination= Navigation.LOGIN){
                     composable(Navigation.LOGIN) {
-                        Login(vm,
+                        Login(
+                            viewModel_,
                             onDaftar = {navController.navigate(Navigation.DAFTAR)},
                             onLogin = {navController.navigate(Navigation.DETAIL)})
                     }
                     composable(Navigation.DAFTAR) {
                         daftar(onSimpan = {
-                            vm.daftar(it)
+                            viewModel_.daftar(it)
                             navController.navigate(Navigation.DETAIL)
                         })
                     }
                     composable(Navigation.DETAIL) {
-                        detail(vm.user.collectAsState().value, onDaftar = {navController.navigate(Navigation.DAFTAR)})
+                        detail(viewModel_.user.collectAsState().value, onDaftar = {navController.navigate(Navigation.DAFTAR)})
                     }
                 }
             }
